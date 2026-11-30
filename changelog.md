@@ -1,4 +1,4 @@
-## Upcoming
+## 1.0.1.0
 Requires InsaneLib 2.5.3.1
 * Renamed to Explosion Tweaks. Config file and tags now use the new `explosiontweaks` namespace, so existing configs and datapacks need to be moved over
 * The config is now a SERVER config (`explosiontweaks/server.toml`) instead of COMMON, so it's decided by the server and synced to clients, and can be overridden per world in `saves/<world>/serverconfig/`
