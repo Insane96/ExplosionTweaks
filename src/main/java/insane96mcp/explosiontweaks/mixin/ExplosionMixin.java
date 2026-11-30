@@ -1,4 +1,4 @@
-package insane96mcp.explosionoverhaul.mixin;
+package insane96mcp.explosiontweaks.mixin;
 
 import net.minecraft.world.level.Explosion;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,7 +11,7 @@ public abstract class ExplosionMixin {
     @Expression("this.level.addParticle(EXPLOSION, ?, ?, ?, ?, ?, ?)")
     @WrapOperation(method = "finalizeExplosion", at = @At("MIXINEXTRAS:EXPRESSION"))
     private void onExplosionEmitterParticle(Level level, ParticleOptions particleData, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, Operation<Void> original) {
-		if (!Feature.isEnabled(ExplosionOverhaul.class) || !ExplosionOverhaul.disableEmitterParticles)
+		if (!Feature.isEnabled(ExplosionTweaks.class) || !ExplosionTweaks.disableEmitterParticles)
             original.call(level, particleData, x, y, z, xSpeed, ySpeed, zSpeed);
 	}*/
 }

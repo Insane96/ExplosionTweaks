@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Insane96/ExplosionOverhaul/issues"
+issueTrackerURL="https://github.com/Insane96/ExplosionTweaks/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://www.curseforge.com/minecraft/mc-mods/insanes-explosion-overhaul"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/explosion-tweaks"
 authors="Insane96MCP"
 description='''
 Increased knockback, damage if walls break and better explosions in general. Also port some older features like particles.

@@ -1,4 +1,4 @@
-package insane96mcp.explosionoverhaul.mixin.accessor;
+package insane96mcp.explosiontweaks.mixin.accessor;
 
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;

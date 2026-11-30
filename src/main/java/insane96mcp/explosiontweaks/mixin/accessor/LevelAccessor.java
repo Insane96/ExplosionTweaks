@@ -1,4 +1,4 @@
-package insane96mcp.explosionoverhaul.mixin.accessor;
+package insane96mcp.explosiontweaks.mixin.accessor;
 
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.GameRules;

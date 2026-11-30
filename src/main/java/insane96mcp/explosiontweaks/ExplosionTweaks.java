@@ -1,4 +1,4 @@
-package insane96mcp.explosionoverhaul;
+package insane96mcp.explosiontweaks;
 
 import insane96mcp.insanelib.setup.ILModConfig;
 import net.minecraft.resources.ResourceLocation;
@@ -11,15 +11,15 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
-@Mod(ExplosionOverhaul.MOD_ID)
-public class ExplosionOverhaul {
-    public static final String MOD_ID = "explosionoverhaul";
+@Mod(ExplosionTweaks.MOD_ID)
+public class ExplosionTweaks {
+    public static final String MOD_ID = "explosiontweaks";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static ILModConfig CONFIG;
 
-    public ExplosionOverhaul(IEventBus modEventBus, ModContainer modContainer) {
-        CONFIG = new ILModConfig(location("main"), "Single Module", ModConfig.Type.COMMON, modEventBus, ExplosionOverhaul.class.getClassLoader());
+    public ExplosionTweaks(IEventBus modEventBus, ModContainer modContainer) {
+        CONFIG = new ILModConfig(location("main"), "Single Module", ModConfig.Type.COMMON, modEventBus, ExplosionTweaks.class.getClassLoader());
         modContainer.registerConfig(ModConfig.Type.COMMON, CONFIG.spec);
     }
 

@@ -1,9 +1,9 @@
-package insane96mcp.explosionoverhaul.feature;
+package insane96mcp.explosiontweaks.feature;
 
 import com.google.common.collect.Sets;
 import com.mojang.datafixers.util.Pair;
-import insane96mcp.explosionoverhaul.mixin.accessor.ExplosionAccessor;
-import insane96mcp.explosionoverhaul.mixin.accessor.LevelAccessor;
+import insane96mcp.explosiontweaks.mixin.accessor.ExplosionAccessor;
+import insane96mcp.explosiontweaks.mixin.accessor.LevelAccessor;
 import insane96mcp.insanelib.module.base.betterfallingblocks.BetterFallingBlockExtensor;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.Util;
@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public class EOExplosion extends Explosion {
+public class ETExplosion extends Explosion {
 	ObjectArrayList<Pair<ItemStack, BlockPos>> droppedItems = new ObjectArrayList<>();
 	boolean creeperCollateral;
 	public final boolean poofParticles;
@@ -57,7 +57,7 @@ public class EOExplosion extends Explosion {
 
 	private List<Entity> affectedEntities = new ArrayList<>();
 
-	public EOExplosion(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean creeperCollateral, boolean poofParticles) {
+	public ETExplosion(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean creeperCollateral, boolean poofParticles) {
 		super(
 				level,
 				source,
@@ -306,7 +306,7 @@ public class EOExplosion extends Explosion {
 	}
 
 	@Nullable
-	public static EOExplosion explode(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, Level.ExplosionInteraction explosionInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean poofParticles) {
+	public static ETExplosion explode(Level level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, Level.ExplosionInteraction explosionInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean poofParticles) {
 		if (!(level instanceof ServerLevel serverLevel))
 			return null;
 		BlockInteraction blockInteraction = switch (explosionInteraction) {
@@ -321,8 +321,8 @@ public class EOExplosion extends Explosion {
 		return explode(serverLevel, source, damageSource, damageCalculator, x, y, z, radius, fire, blockInteraction, smallExplosionParticles, largeExplosionParticles, explosionSound, poofParticles);
 	}
 
-	public static EOExplosion explode(ServerLevel level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean poofParticles) {
-		EOExplosion explosion = new EOExplosion(level, source, damageSource, damageCalculator, x, y, z, radius, fire, blockInteraction, smallExplosionParticles, largeExplosionParticles, explosionSound, BaseFeature.creeperCollateral, poofParticles);
+	public static ETExplosion explode(ServerLevel level, @Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator, double x, double y, double z, float radius, boolean fire, BlockInteraction blockInteraction, ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound, boolean poofParticles) {
+		ETExplosion explosion = new ETExplosion(level, source, damageSource, damageCalculator, x, y, z, radius, fire, blockInteraction, smallExplosionParticles, largeExplosionParticles, explosionSound, BaseFeature.creeperCollateral, poofParticles);
 		//if (ISOEventFactory.onITRExplosionCreated(explosion)) return explosion;
 		if (level.getGameRules().getBoolean(BaseFeature.RULE_MOBGRIEFING))
 			explosion.gatherAffectedBlocks(!BaseFeature.disableExplosionRandomness);
