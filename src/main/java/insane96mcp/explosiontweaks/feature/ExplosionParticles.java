@@ -14,9 +14,9 @@ import net.minecraft.world.phys.Vec3;
  */
 @LoadFeature(module = ExplosionTweaks.CLIENT_MODULE, name = "Particles", canBeDisabled = false)
 public class ExplosionParticles extends Feature {
-	@Config(description = "Somewhere around 1.15 Mojang (for performance issues) removed the poof particles from Explosions. If enabled, explosions that break blocks show a cloud of poof and smoke particles instead of the big explosion particle. Disable them if you have a low end PC.\nThese particles aren't shown when explosion power is < 2")
+	@Config(description = "Somewhere around 1.15 Mojang (for performance issues) removed the poof particles from Explosions. If enabled, explosions with power >= 2 also show a cloud of poof and smoke particles. Disable them if you have a low end PC.")
 	public static Boolean poofParticles = true;
-	@Config(description = "Removes the vanilla particles spawned by explosions (the ones not replaced by poof particles).")
+	@Config(description = "Hides the explosion emitter particle of explosions with power >= 2.")
 	public static Boolean disableExplosionParticles = true;
 
 	/**
@@ -24,17 +24,15 @@ public class ExplosionParticles extends Feature {
 	 * @return true if the vanilla particle must not be spawned
 	 */
 	public static boolean onExplosionParticles(Level level, Explosion explosion) {
-		if (!Feature.isEnabled(ExplosionParticles.class))
+		//Small explosions always keep the vanilla particle
+		if (!Feature.isEnabled(ExplosionParticles.class)
+				|| explosion.radius() < 2)
 			return false;
 
-		if (poofParticles
-				&& explosion.radius() >= 2
-				&& explosion.interactsWithBlocks()
-				&& !explosion.getToBlow().isEmpty()) {
+		if (poofParticles)
 			spawnPoofParticles(level, explosion.center(), explosion.radius());
-			return true;
-		}
-		return disableExplosionParticles;
+		//Vanilla uses the large particle (explosion emitter) only when the explosion interacts with blocks
+		return disableExplosionParticles && explosion.interactsWithBlocks();
 	}
 
 	private static void spawnPoofParticles(Level level, Vec3 center, float radius) {
