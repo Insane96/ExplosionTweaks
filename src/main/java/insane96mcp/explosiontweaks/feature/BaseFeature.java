@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 import javax.annotation.Nullable;
 
-@LoadFeature(canBeDisabled = false)
+@LoadFeature(module = ExplosionTweaks.MAIN_MODULE, canBeDisabled = false)
 public class BaseFeature extends Feature {
 	public static ResourceLocation BASE_RESISTANCE_ADD_TAG;
 	public static ResourceLocation RAY_STRENGTH_MULTIPLIER_TAG;
@@ -37,10 +37,6 @@ public class BaseFeature extends Feature {
 
 	@Config(description = "Vanilla Explosions use a random number that changes the explosion power. With this enabled the ray strength will be as the explosion size.")
 	public static Boolean disableExplosionRandomness = true;
-	//@Config(description = "Somewhere around 1.15 Mojang (for performance issues) removed the poof particles from Explosions. Keep them disabled if you have a low end PC.\nThese particles aren't shown when explosion power is <= 1")
-	//public static Boolean enablePoofParticles = true;
-	//@Config(description = "Removes the particles spawned by the explosion.")
-	//public static Boolean disableEmitterParticles = true;
 	@Config(description = "While enabled knockback is greatly increased by explosion size")
 	public static Boolean knockbackScalesWithSize = true;
 	@Config(description = "Explosions will generate from the middle of the entity instead of bottom of their bounding box.")
@@ -83,22 +79,6 @@ public class BaseFeature extends Feature {
 		setBaseResistanceAdd(event.getEntity(), 0f);
 		setKnockbackMultiplier(event.getEntity(), 0.60f);
 		setDamageMultiplierTag(event.getEntity(), 0.75f);
-	}*/
-
-	/*@SubscribeEvent
-	public void explosionPoofParticles(ExplosionEvent.Detonate event) {
-		if (!this.isEnabled()
-				|| !enablePoofParticles)
-			return;
-
-		Explosion e = event.getExplosion();
-		if (((ExplosionAccessor) e).getLevel() instanceof ServerLevel level) {
-			if (e instanceof ISOExplosion isoExplosion) {
-				if (!isoExplosion.poofParticles)
-					return;
-				//ExplodeParticles.sync(level, isoExplosion);
-			}
-		}
 	}*/
 
 	//Setting the lowest priority so other mods can change explosions params before creating the ITExplosion
